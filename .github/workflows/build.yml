@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   android:
     runs-on: ubuntu-latest
@@ -210,3 +212,7 @@ jobs:
           name: PengingatPaniIra-APK
           path: build-app/android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
+      - name: Terbitkan APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v${{ github.run_number }}" build-app/android/app/build/outputs/apk/release/app-release.apk --repo "$GITHUB_REPOSITORY" --title "Pengingat PaniIra" --latest
